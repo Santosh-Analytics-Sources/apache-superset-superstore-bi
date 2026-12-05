@@ -1,0 +1,17 @@
+# Environment & Secrets
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Raw local data files (keep repo lightweight; drop Sample - Superstore.xls/.xlsx here locally)
+data/*.xls
+data/*.xlsx
+data/*.csv
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
