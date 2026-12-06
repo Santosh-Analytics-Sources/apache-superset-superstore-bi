@@ -57,6 +57,7 @@ Operational SKU-level margin recovery watchlist highlighting that the top 15 los
 | **[02 — Business Analysis & KPIs](./project/docs/02_business_analysis_and_kpis.md)** | Full data audit, YoY trajectory, discount cliff math, regional manager breakdown, and product loss concentration |
 | **[03 — Dashboard Chart Build Guide](./project/docs/03_dashboard_chart_build_guide.md)** | Exact clicks, Custom SQL formulas, D3 formats, ECharts JSON overrides, and BI reasoning for all 11 dashboard charts |
 | **[04 — BI Design Review (v1 → v2)](./project/docs/04_design_review_and_ux_refinements.md)** | How we audited v1 and fixed dual-axis zero alignment, inverted discount cell bars, revenue-vs-margin map encoding, and tab UX |
+| **[05 — Step-by-Step Dashboard Creation Guide](./project/docs/05_dashboard_assembly_and_filters_guide.md)** | Exact click-by-click dashboard assembly: 4-tab architecture, 12-column grid widths/heights, Markdown callout, 5 top-bar Native Filters, `JSON Metadata` semantic colors, and publishing |
 | **[SQL Scripts (`project/sql/`)](./project/sql/)** | PostgreSQL DDL & indexes (`01`), `Superstore` Virtual Dataset (`02`), KPI validation suite (`03`), and `Superstore_Geo` 3D coordinates dataset (`04`) |
 | **[Python ETL (`project/etl/`)](./project/etl/load_superstore_to_postgres.py)** | Automated `pandas` + `SQLAlchemy` loader with post-load row & KPI verification |
 
@@ -108,4 +109,4 @@ cp .env.example .env
 python project/etl/load_superstore_to_postgres.py
 ```
 
-Then connect PostgreSQL (`Company DB`) in Apache Superset, save [`02_superset_virtual_dataset.sql`](./project/sql/02_superset_virtual_dataset.sql) as `sales_schema.Superstore`, and follow **[03_dashboard_chart_build_guide.md](./project/docs/03_dashboard_chart_build_guide.md)** or any guide in **[`/tutorials`](./tutorials/README.md)**.
+Then connect PostgreSQL (`Company DB`) in Apache Superset, save [`02_superset_virtual_dataset.sql`](./project/sql/02_superset_virtual_dataset.sql) as `sales_schema.Superstore`, and follow **[03_dashboard_chart_build_guide.md](./project/docs/03_dashboard_chart_build_guide.md)**, **[05_dashboard_assembly_and_filters_guide.md](./project/docs/05_dashboard_assembly_and_filters_guide.md)**, or any guide in **[`/tutorials`](./tutorials/README.md)**.

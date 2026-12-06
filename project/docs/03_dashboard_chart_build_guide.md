@@ -2,6 +2,8 @@
 
 This document details **every single chart** in **`Superstore Executive BI Dashboard`**, including **why** each visualization was chosen, exact **Data** and **Customize** clicks, **Custom SQL** formulas, and **ECharts JSON** options.
 
+> **Next Step After Saving All 11 Charts:** Follow **[05 — Exact Step-by-Step Dashboard Assembly, 4-Tab Grid Layout & Native Filters Guide](./05_dashboard_assembly_and_filters_guide.md)** to create the dashboard shell, build the 4 tabs, size each chart on the 12-column grid, configure the 5 horizontal top-bar filters, lock `JSON Metadata` semantic colors, and publish the dashboard.
+
 ---
 
 ## Dashboard-Wide Design System & Semantic Color Palette
