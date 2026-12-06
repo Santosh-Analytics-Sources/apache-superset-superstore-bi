@@ -27,18 +27,22 @@ Configured on `sales_schema.Superstore` with 5 interactive filters always visibl
 ## Tab 1: `1. Executive Overview`
 
 ### Charts 1–4: Executive KPI Strip (`Big Number with Trendline`, 3 cols each)
-- **Why `Big Number with Trendline`?** Executives need instant headline KPIs, YoY directional context (`2026 vs. 2025`), and 48-month seasonality trajectories aligned on one horizontal baseline.
+- **Why `Big Number with Trendline`?** Executives need instant headline KPIs, **100% formula-driven, filter-reactive YoY deltas**, and multi-year growth trajectories aligned on one horizontal baseline.
 - **Common Steps (`+ → Chart → sales_schema.Superstore → Big Number with Trendline`):**
-  - **Time column:** `Order Date` | **Time Grain:** `Month` (48 monthly points)
+  - **Time column:** `Order Date` | **Time Grain:** `Year` | **Aggregation Method:** `Overall value`
+  - **Options (`Data` tab):** `Comparison Period Lag` = **`1`** | `Comparison suffix` = **`YoY`**
+  - **Customize:** Clear `Subtitle` (`""`), set `Subheader Font Size` = **`Small`**
 
-| Card Title | Metric SQL | Aggregation Method | D3 Format | Color | Subtitle |
+| Card Title | Metric SQL | Aggregation Method | D3 Format | Color | Dynamic Subheader (Unfiltered) |
 |---|---|---|---|---|---|
-| **`Total Revenue`** | `SUM("Sales")` | `Total (Sum)` | `$,.0f` | `#1F4E79` | `▲ +21.4% YoY (2026 vs. 2025) \| $455 AOV` |
-| **`Net Profit`** | `SUM("Profit")` | `Total (Sum)` | `$,.0f` | `#0D9488` | `▲ +16.0% YoY (2026 vs. 2025)` |
-| **`Profit Margin`** | `SUM("Profit") / NULLIF(SUM("Sales"), 0)` | **`Overall value`** | `.2%` | `#D97706` | `▼ -2.44 pts vs. 15.0% Target` |
-| **`Total Orders`** | `COUNT(DISTINCT "Order ID")` | `Total (Sum)` | `,d` | `#475569` | `▲ +28.6% YoY (2026 vs. 2025) \| 5.79% Returns` |
+| **`Total Revenue`** | `SUM("Sales")` | `Overall value` | `$,.0f` | `#1F4E79` | **`+21.4% YoY`** *(recalculates live with filters)* |
+| **`Net Profit`** | `SUM("Profit")` | `Overall value` | `$,.0f` | `#0D9488` | **`+16.0% YoY`** *(recalculates live with filters)* |
+| **`Profit Margin`** | `SUM("Profit") / NULLIF(SUM("Sales"), 0)` | **`Overall value`** | `.2%` | `#D97706` | **`-4.4% YoY`** *(recalculates live with filters)* |
+| **`Total Orders`** | `COUNT(DISTINCT "Order ID")` | `Overall value` | `,d` | `#475569` | **`+28.6% YoY`** *(recalculates live with filters)* |
 
-> **Key Technical Detail on `Profit Margin`:** Selecting **`Aggregation Method = Overall value`** is essential for ratios! `Average (Mean)` takes an unweighted average of 48 monthly percentages (`12.57%`), whereas **`Overall value`** computes the exact revenue-weighted margin (`12.56%`) while still drawing the 48-month trendline.
+> **Why `Time Grain = Year` + `Comparison Period Lag = 1` + `Overall value`?**
+> 1. **Dynamic Filter-Reactive YoY:** Static `Subtitle` strings never update when users slice by `Region` or `Category`, and `Month` + `Lag = 12` only compares `Dec 2026` vs. `Dec 2025`. Setting **`Time Grain = Year`** + **`Comparison Period Lag = 1`** makes Superset dynamically compute full-year YoY (`2026 vs. 2025`) for every filter combination!
+> 2. **Exact Ratios & Distinct Counts:** Selecting **`Aggregation Method = Overall value`** computes the exact revenue-weighted margin (`12.56%`) and exact distinct order count (`5,111`) across any date or dimension slice.
 
 ---
 

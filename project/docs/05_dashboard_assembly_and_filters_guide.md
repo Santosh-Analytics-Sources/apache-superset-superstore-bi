@@ -153,7 +153,86 @@ Without explicit `label_colors`, Superset assigns palette colors by series order
 
 1. Click **`Edit dashboard`** in the top-right bar.
 2. Click the **`...`** (*Menu actions trigger*) button in the top-right corner → click **`Edit properties`** *(opens the **`Dashboard properties`** modal)*.
-3. Expand **`Styling`** and ensure **`Show chart query timestamps`** is **unchecked** for a clean executive look.
+3. Expand **`Styling`**:
+   - Ensure **`Show chart query timestamps`** is **unchecked** for a clean executive look.
+   - Paste the following scoped CSS into the **`CSS`** editor to add a **custom vector Superstore Brand Logo Emblem** beside the dashboard title, a crisp `#F8FAFC` slate canvas with `10px` rounded elevated cards, **semantic `3px` color-coded top accent borders** on the 4 KPI cards, and a **crimson warning alert banner + SVG icon** on Tab 4's Markdown callout *(note: Superset's CSP `img-src 'self' blob: data:` allows `data:image/svg+xml` inside Dashboard CSS while Markdown's DOMPurify strips `data:` URLs)*:
+
+```css
+/* Executive Fortune-500 Dashboard Polish & Brand Emblem */
+.dashboard-header-container .title-panel {
+  display: flex;
+  align-items: center;
+}
+
+.dashboard-header-container .title-panel > div:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dashboard-header-container .title-panel > div:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='8' fill='%231F4E79'/%3E%3Crect x='6' y='19' width='5' height='9' rx='1.5' fill='%2338BDF8'/%3E%3Crect x='14.5' y='14' width='5' height='14' rx='1.5' fill='%2310B981'/%3E%3Crect x='23' y='9' width='5' height='19' rx='1.5' fill='%23F59E0B'/%3E%3Cpath d='M6 15 L14 10 L21 12 L28 5' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28' cy='5' r='1.8' fill='%23FFFFFF'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  box-shadow: 0 2px 6px rgba(31, 78, 121, 0.25);
+}
+
+.dashboard-content,
+.grid-content,
+.dashboard-component-tabs-content {
+  background-color: #F8FAFC;
+}
+
+.dashboard-component-chart-holder {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+/* Replace 117..120 with your saved KPI chart IDs if different */
+.dashboard-component-chart-holder.dashboard-chart-id-117 { border-top: 3px solid #1F4E79; }
+.dashboard-component-chart-holder.dashboard-chart-id-118 { border-top: 3px solid #0D9488; }
+.dashboard-component-chart-holder.dashboard-chart-id-119 { border-top: 3px solid #D97706; }
+.dashboard-component-chart-holder.dashboard-chart-id-120 { border-top: 3px solid #475569; }
+
+/* Styles Tab 4's Markdown Pricing Leak Callout as a Crimson Executive Alert */
+[id^="MARKDOWN-"] .dashboard-component-chart-holder {
+  background-color: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-left: 4px solid #DC2626;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.06);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+[id^="MARKDOWN-"] .dashboard-component-chart-holder::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 3L2 20h20L12 3z' fill='%23FEE2E2' stroke='%23DC2626' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M12 9v5' stroke='%23DC2626' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='17' r='1.3' fill='%23DC2626'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+[id^="MARKDOWN-"] .dashboard-component-chart-holder p {
+  margin: 0;
+  color: #7F1D1D;
+  font-size: 14px;
+  line-height: 1.5;
+}
+```
 4. Expand **`Advanced settings`** at the bottom of the modal and locate the **`JSON Metadata`** editor.
 5. Set (or merge) the **`label_colors`**, **`map_label_colors`**, **`filter_bar_orientation`**, and **`cross_filters_enabled`** keys inside **`JSON Metadata`**:
 

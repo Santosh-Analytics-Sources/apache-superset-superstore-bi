@@ -24,7 +24,7 @@ This repository contains **two comprehensive, production-grade resources** built
 ### Dashboard Tour (4 Single-Screen Tabs)
 
 #### Tab 1 — `1. Executive Overview`
-Headline KPI scorecards (`Total Revenue`, `Net Profit`, `Profit Margin` via weighted `Overall value`, and `Total Orders`) with uniform 48-month sparklines and `2026 vs. 2025` YoY deltas, paired with a `'23 Q1`–`'26 Q4` dual-axis trajectory and category-by-segment operating margins.
+Headline KPI scorecards (`Total Revenue`, `Net Profit`, `Profit Margin`, and `Total Orders` via `Overall value`) with **100% formula-driven, filter-reactive `YoY` subheaders** (`Time Grain = Year`, `Comparison Period Lag = 1`), custom vector brand emblem & semantic `3px` KPI top accent borders, paired with a `'23 Q1`–`'26 Q4` dual-axis trajectory and category-by-segment operating margins.
 
 ![Tab 1 — Executive Overview](./assets/dashboard/tab1_executive_overview.png)
 
