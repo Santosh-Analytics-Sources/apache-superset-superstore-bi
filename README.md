@@ -5,7 +5,7 @@
 This repository contains **two comprehensive, production-grade resources** built on the classic retail **Superstore** dataset (`10,194` line items | `5,111` orders | `$2.33M` revenue | `2023–2026`):
 
 1. **[End-to-End Executive BI Portfolio Project (`/project`)](./project/docs/01_postgres_and_superset_setup.md):** Full data engineering & BI workflow — ingesting raw multi-sheet Tableau Superstore data into PostgreSQL with zero join fan-out, modeling a semantic Virtual Dataset in Superset SQL Lab, uncovering `$157K` in discount-driven profit leaks, and engineering a 4-tab, 11-chart **`Superstore Executive BI Dashboard`**.
-2. **[Apache Superset Visualization Tutorial Library (`/tutorials`)](./tutorials/README.md):** Standalone, click-by-click build guides, D3 format recipes, customization deep dives, and *"when & why to choose each chart"* reasoning for **8 essential Superset chart types** (`Table`, `Pivot Table`, `Heatmap`, `US Country Map`, `Sankey Chart`, `Scatter Plot`, `Treemap`, and `Funnel Chart`).
+2. **[Apache Superset Visualization Tutorial Library (`/tutorials`)](./tutorials/README.md):** Standalone, click-by-click build guides, D3 & `Intl` format recipes, customization deep dives, 3D `deck.gl` geospatial layers, and *"when & why to choose each chart"* reasoning for **22 essential Superset chart types** (`Table`, `Pivot Table`, `Heatmap`, `US Country Map`, `Sankey`, `Scatter Plot`, `Treemap`, `Funnel`, `Bubble`, `Box Plot`, `Gantt`, `Radar`, `Word Cloud`, `Calendar Heatmap`, `Histogram`, `Horizon`, `Bullet`, `Gauge`, `Handlebars`, `deck.gl Arc`, `deck.gl 3D Hexagon`, and `deck.gl Polygon + Multiple Layers`).
 
 ---
 
@@ -57,14 +57,14 @@ Operational SKU-level margin recovery watchlist highlighting that the top 15 los
 | **[02 — Business Analysis & KPIs](./project/docs/02_business_analysis_and_kpis.md)** | Full data audit, YoY trajectory, discount cliff math, regional manager breakdown, and product loss concentration |
 | **[03 — Dashboard Chart Build Guide](./project/docs/03_dashboard_chart_build_guide.md)** | Exact clicks, Custom SQL formulas, D3 formats, ECharts JSON overrides, and BI reasoning for all 11 dashboard charts |
 | **[04 — BI Design Review (v1 → v2)](./project/docs/04_design_review_and_ux_refinements.md)** | How we audited v1 and fixed dual-axis zero alignment, inverted discount cell bars, revenue-vs-margin map encoding, and tab UX |
-| **[SQL Scripts (`project/sql/`)](./project/sql/)** | PostgreSQL DDL & indexes (`01`), Virtual Dataset & Custom SQL (`02`), and SQL Lab validation suite (`03`) |
+| **[SQL Scripts (`project/sql/`)](./project/sql/)** | PostgreSQL DDL & indexes (`01`), `Superstore` Virtual Dataset (`02`), KPI validation suite (`03`), and `Superstore_Geo` 3D coordinates dataset (`04`) |
 | **[Python ETL (`project/etl/`)](./project/etl/load_superstore_to_postgres.py)** | Automated `pandas` + `SQLAlchemy` loader with post-load row & KPI verification |
 
 ---
 
 ## Part 2: Apache Superset Visualization Tutorial Library (`/tutorials`)
 
-Built for learners and YouTube viewers mastering Apache Superset, this standalone cookbook walks through **every click, formatting code, conditional color rule, Superset gotcha, and analytical use case** for 8 additional visualizations built on the same `sales_schema.Superstore` dataset:
+Built for learners and YouTube viewers mastering Apache Superset, this standalone cookbook walks through **every click, formatting code, conditional color rule, Superset 6.1.0 gotcha, and analytical use case** for **22 visualizations** built on `sales_schema.Superstore` and [`sales_schema.Superstore_Geo`](./project/sql/04_superstore_geo_virtual_dataset.sql):
 
 | # | Visualization | Tutorial Guide | Key Superset Techniques Covered |
 |---:|---|---|---|
@@ -76,6 +76,20 @@ Built for learners and YouTube viewers mastering Apache Superset, this standalon
 | **06** | **Sales vs. Profit Scatter Plot** | [06_scatter_plot.md](./tutorials/06_scatter_plot.md) | Continuous numeric X-axis (`Force categorical` off), outlier filtering (`Sales <= 5000`), break-even fan analysis |
 | **07** | **2-Level Nested Treemap** | [07_treemap.md](./tutorials/07_treemap.md) | Multi-level `Category → Sub-Category` drill-down, `Show Upper Labels` group headers, `Adaptive` currency labels |
 | **08** | **Proportional Sales Funnel** | [08_funnel_chart.md](./tutorials/08_funnel_chart.md) | Why to switch `% calculation` from `Calculate from first step` to `Percent of total`, balanced trapezoid label fit |
+| **09** | **Multi-Metric Bubble Chart** | [09_bubble_chart.md](./tutorials/09_bubble_chart.md) | Encoding 4 KPIs (`Sales`, `Profit`, `Quantity` size, `Category` color) on ECharts `bubble_v2` + `Y axis title margin = 50` |
+| **10** | **Statistical Box Plot** | [10_box_plot.md](./tutorials/10_box_plot.md) | Clearing default `Order Date` in `Distribute across`, `Category × State/Province` Tukey quartiles & outlier dots |
+| **11** | **Timeline Gantt Chart** | [11_gantt_chart.md](./tutorials/11_gantt_chart.md) | Native ECharts `gantt_chart` start/end durations, chronological `Ordering`, multi-column hover tooltips, wide Y-axis margins |
+| **12** | **5-Spoke KPI Radar Chart** | [12_radar_chart.md](./tutorials/12_radar_chart.md) | Scaling wildly different metric spokes (`$740K` sales vs. `24.1%` discount) via `Customize Metrics` `Max` bounds |
+| **13** | **Proportional Word Cloud** | [13_word_cloud.md](./tutorials/13_word_cloud.md) | Horizontal `flat` rotation, non-clipping `16–55` font bounds, metric-sorted product sub-category typography |
+| **14** | **Daily Calendar Heatmap** | [14_calendar_heatmap.md](./tutorials/14_calendar_heatmap.md) | Solving `cal_heatmap`'s mandatory `Time Range` bound error, exclusive end-date boundary math, rounded `12px` daily cells |
+| **15** | **Grouped Frequency Histogram** | [15_histogram.md](./tutorials/15_histogram.md) | ECharts `histogram_v2` equal-width numeric binning (`Bins = 10`), multi-category splits, within-bin percentage tooltips |
+| **16** | **Profit & Loss Horizon Chart** | [16_horizon_chart.md](./tutorials/16_horizon_chart.md) | Compressing 17 sub-category daily profit/loss tracks onto one screen with folded positive/negative intensity bands |
+| **17** | **Target Benchmark Bullet Chart** | [17_bullet_chart.md](./tutorials/17_bullet_chart.md) | Stephen Few KPI bar (`$2.33M`) with `Poor / Satisfactory / Good` bands, `$2.0M` baseline line, and `$2.5M` triangle target |
+| **18** | **Speedometer Gauge Chart** | [18_gauge_chart.md](./tutorials/18_gauge_chart.md) | USD prefix formatting, rounded progress arcs, and 1-indexed palette color zones (`Interval colors = 6,7,3`) |
+| **19** | **Custom HTML KPI Cards (`Handlebars`)** | [19_handlebars_kpi_cards.md](./tutorials/19_handlebars_kpi_cards.md) | Navigating `HTML_SANITIZATION`, `Intl.NumberFormat` `'en-US'` helpers, bracket-escaped metrics, and 2x2 KPI scorecards |
+| **20** | **3D Regional Delivery Arcs (`deck.gl Arc`)** | [20_deckgl_arc_map.md](./tutorials/20_deckgl_arc_map.md) | Building `Superstore_Geo` in SQL Lab, zero-key `Streets (OSM)` basemaps, and `45°` pitched 3D hub-to-state arcs |
+| **21** | **Spatial Hexagon Map (`deck.gl 3D Hexagon`)** | [21_deckgl_3d_hexagon_map.md](./tutorials/21_deckgl_3d_hexagon_map.md) | Continental `50 km` spatial binning (`Grid Size = 50000`), `Red to yellow` revenue heat scaling across US & Canada |
+| **22** | **3D Skyscrapers & Multi-Layer Map** | [22_deckgl_polygon_and_multi_layers.md](./tutorials/22_deckgl_polygon_and_multi_layers.md) | Bypassing `GridLayer`'s `1,000 m` elevation cap with uncapped `deck.gl Polygon` towers (`Multiplier = 2.5`) + `deck.gl Multiple Layers` |
 
 ---
 
