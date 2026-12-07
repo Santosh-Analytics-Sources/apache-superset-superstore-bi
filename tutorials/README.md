@@ -1,6 +1,6 @@
 # Apache Superset Visualization Tutorial Cookbook (`Superstore`)
 
-This directory contains **22 standalone, step-by-step Apache Superset visualization tutorials** created alongside our flagship Executive BI Dashboard project. While the main `/project` folder focuses on building a cohesive 4-tab executive margin command center, these guides teach **every click, formatting string, color rule, Superset 6.1.0 quirk, and analytical design decision** across Superset's richest chart types (including ECharts, NVD3, custom Handlebars HTML scorecards, and multi-layer 3D `deck.gl` geospatial maps) using `sales_schema.Superstore` and [`sales_schema.Superstore_Geo`](../project/sql/04_superstore_geo_virtual_dataset.sql).
+This directory contains **23 standalone, step-by-step Apache Superset visualization tutorials** created alongside our flagship Executive BI Dashboard project. While the main `/project` folder focuses on building a cohesive 4-tab executive margin command center, these guides teach **every click, formatting string, color rule, Superset 6.1.0 quirk, and analytical design decision** across Superset's richest chart types (including ECharts, NVD3, custom Handlebars HTML scorecards, and multi-layer 3D `deck.gl` geospatial maps) using `sales_schema.Superstore` and [`sales_schema.Superstore_Geo`](../project/sql/04_superstore_geo_virtual_dataset.sql).
 
 ---
 
@@ -50,3 +50,5 @@ This directory contains **22 standalone, step-by-step Apache Superset visualizat
     - *When to use:* Aggregating geographic coordinates into `50 km` hexagonal spatial bins shaded from crimson to gold by `SUM(Sales)`.
 22. **[22 — Uncapped 3D Sales Skyscrapers & Multi-Layer Map (`deck.gl Polygon` + `deck.gl Multiple Layers`)](./22_deckgl_polygon_and_multi_layers.md)**
     - *When to use:* Overcoming `GridLayer`'s `1,000 m` continental elevation cap with uncapped 3D sales skyscrapers and compositing 3D arcs + towers onto one map.
+23. **[23 — Multi-Level Icicle Partition Chart (`Superstore Sales Hierarchy Partition Chart`)](./23_partition_chart.md)**
+    - *When to use:* Decomposing grand-total revenue (`$2.33M`) left-to-right across 3+ nested levels (`Region → Category → Sub-Category`) with interactive click-to-zoom.

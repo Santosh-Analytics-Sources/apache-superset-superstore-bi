@@ -5,7 +5,7 @@
 This repository contains **two comprehensive, production-grade resources** built on the classic retail **Superstore** dataset (`10,194` line items | `5,111` orders | `$2.33M` revenue | `2023–2026`):
 
 1. **[End-to-End Executive BI Portfolio Project (`/project`)](./project/docs/01_postgres_and_superset_setup.md):** Full data engineering & BI workflow — ingesting raw multi-sheet Tableau Superstore data into PostgreSQL with zero join fan-out, modeling a semantic Virtual Dataset in Superset SQL Lab, uncovering `$157K` in discount-driven profit leaks, and engineering a 4-tab, 11-chart **`Superstore Executive BI Dashboard`**.
-2. **[Apache Superset Visualization Tutorial Library (`/tutorials`)](./tutorials/README.md):** Standalone, click-by-click build guides, D3 & `Intl` format recipes, customization deep dives, 3D `deck.gl` geospatial layers, and *"when & why to choose each chart"* reasoning for **22 essential Superset chart types** (`Table`, `Pivot Table`, `Heatmap`, `US Country Map`, `Sankey`, `Scatter Plot`, `Treemap`, `Funnel`, `Bubble`, `Box Plot`, `Gantt`, `Radar`, `Word Cloud`, `Calendar Heatmap`, `Histogram`, `Horizon`, `Bullet`, `Gauge`, `Handlebars`, `deck.gl Arc`, `deck.gl 3D Hexagon`, and `deck.gl Polygon + Multiple Layers`).
+2. **[Apache Superset Visualization Tutorial Library (`/tutorials`)](./tutorials/README.md):** Standalone, click-by-click build guides, D3 & `Intl` format recipes, customization deep dives, 3D `deck.gl` geospatial layers, and *"when & why to choose each chart"* reasoning for **23 essential Superset chart types** (`Table`, `Pivot Table`, `Heatmap`, `US Country Map`, `Sankey`, `Scatter Plot`, `Treemap`, `Funnel`, `Bubble`, `Box Plot`, `Gantt`, `Radar`, `Word Cloud`, `Calendar Heatmap`, `Histogram`, `Horizon`, `Bullet`, `Gauge`, `Handlebars`, `deck.gl Arc`, `deck.gl 3D Hexagon`, `deck.gl Polygon + Multiple Layers`, and `Partition Chart`).
 
 ---
 
@@ -65,7 +65,7 @@ Operational SKU-level margin recovery watchlist highlighting that the top 15 los
 
 ## Part 2: Apache Superset Visualization Tutorial Library (`/tutorials`)
 
-Built for learners and YouTube viewers mastering Apache Superset, this standalone cookbook walks through **every click, formatting code, conditional color rule, Superset 6.1.0 gotcha, and analytical use case** for **22 visualizations** built on `sales_schema.Superstore` and [`sales_schema.Superstore_Geo`](./project/sql/04_superstore_geo_virtual_dataset.sql):
+Built for learners and YouTube viewers mastering Apache Superset, this standalone cookbook walks through **every click, formatting code, conditional color rule, Superset 6.1.0 gotcha, and analytical use case** for **23 visualizations** built on `sales_schema.Superstore` and [`sales_schema.Superstore_Geo`](./project/sql/04_superstore_geo_virtual_dataset.sql):
 
 | # | Visualization | Tutorial Guide | Key Superset Techniques Covered |
 |---:|---|---|---|
@@ -91,6 +91,7 @@ Built for learners and YouTube viewers mastering Apache Superset, this standalon
 | **20** | **3D Regional Delivery Arcs (`deck.gl Arc`)** | [20_deckgl_arc_map.md](./tutorials/20_deckgl_arc_map.md) | Building `Superstore_Geo` in SQL Lab, zero-key `Streets (OSM)` basemaps, and `45°` pitched 3D hub-to-state arcs |
 | **21** | **Spatial Hexagon Map (`deck.gl 3D Hexagon`)** | [21_deckgl_3d_hexagon_map.md](./tutorials/21_deckgl_3d_hexagon_map.md) | Continental `50 km` spatial binning (`Grid Size = 50000`), `Red to yellow` revenue heat scaling across US & Canada |
 | **22** | **3D Skyscrapers & Multi-Layer Map** | [22_deckgl_polygon_and_multi_layers.md](./tutorials/22_deckgl_polygon_and_multi_layers.md) | Bypassing `GridLayer`'s `1,000 m` elevation cap with uncapped `deck.gl Polygon` towers (`Multiplier = 2.5`) + `deck.gl Multiple Layers` |
+| **23** | **Multi-Level Icicle Partition Chart** | [23_partition_chart.md](./tutorials/23_partition_chart.md) | 3-level `Region → Category → Sub-Category` icicle decomposition, tuning `Partition Limit = 8` & `Partition Threshold = 0.02`, click-to-zoom |
 
 ---
 
